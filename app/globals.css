@@ -1341,7 +1341,7 @@ footer {
   grid-template-columns: 1fr;
   gap: 2rem;
   padding-bottom: 2.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   margin-bottom: 2rem;
 }
 
@@ -1361,7 +1361,7 @@ footer {
   font-family: var(--font-cormorant), serif;
   font-style: italic;
   font-size: 1rem;
-  color: rgba(245, 240, 232, 0.45);
+  color: rgba(245, 240, 232, 0.72);
   margin-bottom: 1.5rem;
 }
 
@@ -1373,11 +1373,11 @@ footer {
 .social-btn {
   width: 36px;
   height: 36px;
-  border: 1px solid rgba(184, 146, 42, 0.3);
+  border: 1px solid rgba(212, 171, 74, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--gold-light);
+  color: var(--gold-pale);
   text-decoration: none;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
@@ -1395,10 +1395,10 @@ footer {
 
 .footer-col-title {
   font-family: var(--font-cinzel), serif;
-  font-size: 0.62rem;
+  font-size: 0.65rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--gold-light);
+  color: var(--gold-pale);
   margin-bottom: 1.4rem;
 }
 
@@ -1410,15 +1410,15 @@ footer {
 }
 
 .footer-links a {
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 300;
-  color: rgba(245, 240, 232, 0.55);
+  color: rgba(245, 240, 232, 0.82);
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .footer-links a:hover {
-  color: var(--gold-light);
+  color: var(--gold-pale);
 }
 
 .footer-bottom {
@@ -1429,25 +1429,25 @@ footer {
 }
 
 .footer-copy {
-  font-size: 0.72rem;
-  color: rgba(245, 240, 232, 0.3);
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  color: rgba(245, 240, 232, 0.68);
+  letter-spacing: 0.08em;
 }
 
 .footer-powered-link {
-  color: inherit;
+  color: var(--gold-pale);
   text-decoration: underline;
   text-underline-offset: 0.2em;
   transition: color 0.2s;
 }
 
 .footer-powered-link:hover {
-  color: var(--gold-light);
+  color: var(--ivory);
 }
 
 .footer-address {
-  font-size: 0.75rem;
-  color: rgba(245, 240, 232, 0.4);
+  font-size: 0.78rem;
+  color: rgba(245, 240, 232, 0.72);
   text-align: left;
   line-height: 1.7;
 }
