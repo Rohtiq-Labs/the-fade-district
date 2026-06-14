@@ -1,11 +1,14 @@
 import Image from "next/image";
+import { BookingAppointment } from "@/components/booking-appointment";
 import { ScrollEffects } from "@/components/scroll-effects";
+import { ServicesShowcase } from "@/components/services-showcase";
 import {
   FacebookIcon,
   InstagramIcon,
   YelpIcon,
 } from "@/components/social-icons";
 import { SiteNav } from "@/components/site-nav";
+import { TestimonialsCarousel } from "@/components/testimonials-carousel";
 import { siteImages } from "@/data/site-assets";
 
 const marqueeItems = [
@@ -186,32 +189,7 @@ export default function Home() {
             commitment to excellence, delivered by hands that know their craft.
           </p>
         </div>
-        <div className="services-grid">
-          {services.map((service) => (
-            <div
-              key={service.num}
-              className={`service-card ${service.delay}`}
-            >
-              <div className="service-image">
-                <Image
-                  src={service.image.src}
-                  alt={service.image.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw"
-                />
-              </div>
-              <div className="service-card-body">
-                <p className="service-num">{service.num}</p>
-                <h3 className="service-name">{service.name}</h3>
-                <p className="service-desc">{service.desc}</p>
-                <div className="service-price">
-                  <span className="service-price-from">From</span>
-                  <span className="service-price-val">{service.price}</span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <ServicesShowcase items={services} />
       </section>
 
       <section className="about" id="about">
@@ -354,7 +332,10 @@ export default function Home() {
             </h2>
           </div>
         </div>
-        <div className="testimonials-grid" style={{ marginTop: "4rem" }}>
+        <div className="testimonials-mobile-only" style={{ marginTop: "4rem" }}>
+          <TestimonialsCarousel items={testimonials} />
+        </div>
+        <div className="testimonials-grid testimonials-desktop-only" style={{ marginTop: "4rem" }}>
           {testimonials.map((t) => (
             <div key={t.name} className={`tcard ${t.delay}`}>
               <p className="tcard-quote">&ldquo;</p>
@@ -375,9 +356,8 @@ export default function Home() {
             best <em>look</em> yet?
           </h2>
           <p className="reveal reveal-d2">
-            Fill out the form and we&apos;ll confirm your appointment within the
-            hour. Walk-ins are welcome, but reservations are always given
-            priority.
+            Walk-ins are welcome, but reservations are always given priority.
+            Tap below to secure your seat.
           </p>
           <div className="booking-visual">
             <Image
@@ -396,68 +376,7 @@ export default function Home() {
             <span className="hours-time">10:00 AM – 4:00 PM</span>
           </div>
         </div>
-        <div className="booking-form">
-          <h3>Reserve Your Seat</h3>
-          <div className="form-row">
-            <div className="form-group">
-              <label htmlFor="firstName">First Name</label>
-              <input id="firstName" type="text" placeholder="John" />
-            </div>
-            <div className="form-group">
-              <label htmlFor="lastName">Last Name</label>
-              <input id="lastName" type="text" placeholder="Doe" />
-            </div>
-          </div>
-          <div className="form-group">
-            <label htmlFor="phone">Phone Number</label>
-            <input id="phone" type="tel" placeholder="(555) 000-0000" />
-          </div>
-          <div className="form-row">
-            <div className="form-group">
-              <label htmlFor="service">Service</label>
-              <select id="service" defaultValue="Signature Fade">
-                <option>Signature Fade</option>
-                <option>Classic Cut</option>
-                <option>Beard Sculpt</option>
-                <option>Straight Razor Shave</option>
-                <option>Cut + Beard Combo</option>
-                <option>Kids Cut</option>
-              </select>
-            </div>
-            <div className="form-group">
-              <label htmlFor="barber">Preferred Barber</label>
-              <select id="barber" defaultValue="No preference">
-                <option>No preference</option>
-                <option>Darius Mills</option>
-                <option>Jordan Reyes</option>
-                <option>Marcus Cole</option>
-              </select>
-            </div>
-          </div>
-          <div className="form-row">
-            <div className="form-group">
-              <label htmlFor="date">Date</label>
-              <input id="date" type="date" />
-            </div>
-            <div className="form-group">
-              <label htmlFor="time">Time</label>
-              <select id="time" defaultValue="9:00 AM">
-                <option>9:00 AM</option>
-                <option>10:00 AM</option>
-                <option>11:00 AM</option>
-                <option>12:00 PM</option>
-                <option>1:00 PM</option>
-                <option>2:00 PM</option>
-                <option>3:00 PM</option>
-                <option>4:00 PM</option>
-                <option>5:00 PM</option>
-              </select>
-            </div>
-          </div>
-          <button type="button" className="btn-book">
-            Request Appointment
-          </button>
-        </div>
+        <BookingAppointment />
       </section>
 
       <footer>
