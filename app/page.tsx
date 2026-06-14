@@ -1,5 +1,10 @@
 import Image from "next/image";
 import { ScrollEffects } from "@/components/scroll-effects";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  YelpIcon,
+} from "@/components/social-icons";
 import { SiteNav } from "@/components/site-nav";
 import { siteImages } from "@/data/site-assets";
 
@@ -468,15 +473,26 @@ export default function Home() {
                 className="social-btn"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Instagram"
                 title="Instagram"
               >
-                IG
+                <InstagramIcon className="social-icon" />
               </a>
-              <a href="#" className="social-btn" title="Facebook">
-                FB
+              <a
+                href="#"
+                className="social-btn"
+                aria-label="Facebook"
+                title="Facebook"
+              >
+                <FacebookIcon className="social-icon" />
               </a>
-              <a href="#" className="social-btn" title="Yelp">
-                YP
+              <a
+                href="#"
+                className="social-btn"
+                aria-label="Yelp"
+                title="Yelp"
+              >
+                <YelpIcon className="social-icon" />
               </a>
             </div>
           </div>
@@ -540,7 +556,17 @@ export default function Home() {
         </div>
         <div className="footer-bottom">
           <p className="footer-copy">
-            © 2025 The Fade District Barbershop. All rights reserved.
+            © 2026 The Fade District Barbershop, Powered By{" "}
+            <a
+              href="https://fadezy.rohtiqlabs.com/"
+              className="footer-powered-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Fadezy — opens in a new tab"
+            >
+              Fadezy
+            </a>{" "}
+            All rights reserved.
           </p>
           <p className="footer-address">
             Premium Grooming · American Barbershop
