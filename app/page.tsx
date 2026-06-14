@@ -1,5 +1,7 @@
+import Image from "next/image";
 import { ScrollEffects } from "@/components/scroll-effects";
 import { SiteNav } from "@/components/site-nav";
+import { siteImages } from "@/data/site-assets";
 
 const marqueeItems = [
   "Premium Fades",
@@ -17,6 +19,7 @@ const services = [
     desc: "Our flagship cut. A seamless blend from skin to length, tailored to your bone structure and lifestyle.",
     price: "$35",
     delay: "",
+    image: siteImages.services[0],
   },
   {
     num: "02",
@@ -24,6 +27,7 @@ const services = [
     desc: "Timeless American barbershop experience — scissor or clipper work, finished with precision styling.",
     price: "$30",
     delay: "reveal-d1",
+    image: siteImages.services[1],
   },
   {
     num: "03",
@@ -31,6 +35,7 @@ const services = [
     desc: "Define your edges. Shape, line-up, and condition your beard for a sharp, intentional look.",
     price: "$20",
     delay: "reveal-d2",
+    image: siteImages.services[2],
   },
   {
     num: "04",
@@ -38,6 +43,7 @@ const services = [
     desc: "Hot towel, lather, and a straight razor — the classic ritual of the gentleman's shave.",
     price: "$40",
     delay: "",
+    image: siteImages.services[3],
   },
   {
     num: "05",
@@ -45,6 +51,7 @@ const services = [
     desc: "The full treatment. A fresh cut paired with a clean beard sculpt for a complete transformation.",
     price: "$50",
     delay: "reveal-d1",
+    image: siteImages.services[4],
   },
   {
     num: "06",
@@ -52,30 +59,31 @@ const services = [
     desc: "A patient, professional approach to your child's first or hundredth barbershop visit.",
     price: "$22",
     delay: "reveal-d2",
+    image: siteImages.services[5],
   },
 ];
 
 const team = [
   {
-    initials: "DM",
     name: "Darius Mills",
     role: "Master Barber · Founder",
     spec: "Skin fades, Afro-textured hair, precision line-ups",
     delay: "",
+    image: siteImages.team[0],
   },
   {
-    initials: "JR",
     name: "Jordan Reyes",
     role: "Senior Barber",
     spec: "Classic cuts, pompadours, straight razor shaves",
     delay: "reveal-d1",
+    image: siteImages.team[1],
   },
   {
-    initials: "MC",
     name: "Marcus Cole",
     role: "Senior Barber",
     spec: "Textured cuts, beard sculpting, modern styles",
     delay: "reveal-d2",
+    image: siteImages.team[2],
   },
 ];
 
@@ -112,7 +120,19 @@ export default function Home() {
       <SiteNav />
 
       <section className="hero">
-        <div className="hero-left">
+        <video
+          className="hero-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster={siteImages.heroPoster}
+          aria-hidden="true"
+        >
+          <source src="/assets/videos/background.mp4" type="video/mp4" />
+        </video>
+        <div className="hero-overlay" aria-hidden="true" />
+        <div className="hero-content">
           <p className="hero-eyebrow">Est. 2018 · Premium Barbershop</p>
           <h1 className="hero-title">
             Where <em>craft</em>
@@ -132,28 +152,6 @@ export default function Home() {
             <a href="#services" className="btn-ghost">
               Our Services
             </a>
-          </div>
-        </div>
-        <div className="hero-right">
-          <div className="hero-pattern" />
-          <div className="hero-badge">
-            <span className="hero-badge-top">Rated</span>
-            <span className="hero-badge-num">5★</span>
-            <span className="hero-badge-bot">Google</span>
-          </div>
-          <div className="hero-stat-row">
-            <div>
-              <p className="hero-stat-label">Happy Clients</p>
-              <p className="hero-stat-val">4,800+</p>
-            </div>
-            <div>
-              <p className="hero-stat-label">Expert Barbers</p>
-              <p className="hero-stat-val">6</p>
-            </div>
-            <div>
-              <p className="hero-stat-label">Years in Service</p>
-              <p className="hero-stat-val">7</p>
-            </div>
           </div>
         </div>
       </section>
@@ -187,14 +185,24 @@ export default function Home() {
           {services.map((service) => (
             <div
               key={service.num}
-              className={`service-card reveal ${service.delay}`}
+              className={`service-card ${service.delay}`}
             >
-              <p className="service-num">{service.num}</p>
-              <h3 className="service-name">{service.name}</h3>
-              <p className="service-desc">{service.desc}</p>
-              <div className="service-price">
-                <span className="service-price-from">From</span>
-                <span className="service-price-val">{service.price}</span>
+              <div className="service-image">
+                <Image
+                  src={service.image.src}
+                  alt={service.image.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw"
+                />
+              </div>
+              <div className="service-card-body">
+                <p className="service-num">{service.num}</p>
+                <h3 className="service-name">{service.name}</h3>
+                <p className="service-desc">{service.desc}</p>
+                <div className="service-price">
+                  <span className="service-price-from">From</span>
+                  <span className="service-price-val">{service.price}</span>
+                </div>
               </div>
             </div>
           ))}
@@ -203,6 +211,14 @@ export default function Home() {
 
       <section className="about" id="about">
         <div className="about-visual">
+          <Image
+            src={siteImages.about}
+            alt="The Fade District barbershop interior"
+            fill
+            sizes="(max-width: 900px) 100vw, 50vw"
+            priority
+          />
+          <div className="about-photo-overlay" aria-hidden="true" />
           <div className="about-geo" />
           <div className="about-stripes" />
           <div className="about-visual-inner">
@@ -271,12 +287,51 @@ export default function Home() {
           {team.map((member) => (
             <div
               key={member.name}
-              className={`team-card reveal ${member.delay}`}
+              className={`team-card ${member.delay}`}
             >
-              <div className="team-avatar">{member.initials}</div>
+              <div className="team-avatar">
+                <Image
+                  src={member.image.src}
+                  alt={member.image.alt}
+                  fill
+                  sizes="88px"
+                />
+              </div>
               <h3 className="team-name">{member.name}</h3>
               <p className="team-role">{member.role}</p>
               <p className="team-spec">{member.spec}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="gallery" id="gallery">
+        <div className="section-header">
+          <div className="reveal">
+            <p className="section-eyebrow">The Shop</p>
+            <h2 className="section-title">
+              Craft in
+              <br />
+              every <em>detail.</em>
+            </h2>
+          </div>
+          <p className="section-subtitle reveal reveal-d1">
+            Step inside The Fade District — where precision, atmosphere, and
+            artistry come together in every appointment.
+          </p>
+        </div>
+        <div className="gallery-grid">
+          {siteImages.gallery.map((item) => (
+            <div
+              key={item.src}
+              className={`gallery-item${item.tall ? " gallery-item-tall" : ""}`}
+            >
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw"
+              />
             </div>
           ))}
         </div>
@@ -296,7 +351,7 @@ export default function Home() {
         </div>
         <div className="testimonials-grid" style={{ marginTop: "4rem" }}>
           {testimonials.map((t) => (
-            <div key={t.name} className={`tcard reveal ${t.delay}`}>
+            <div key={t.name} className={`tcard ${t.delay}`}>
               <p className="tcard-quote">&ldquo;</p>
               <p className="tcard-text">{t.text}</p>
               <p className="tcard-stars">★ ★ ★ ★ ★</p>
@@ -319,6 +374,14 @@ export default function Home() {
             hour. Walk-ins are welcome, but reservations are always given
             priority.
           </p>
+          <div className="booking-visual">
+            <Image
+              src={siteImages.booking}
+              alt="Premium barber chairs overlooking the ocean"
+              fill
+              sizes="(max-width: 900px) 100vw, 40vw"
+            />
+          </div>
           <div className="hours-grid reveal reveal-d3">
             <span className="hours-day">Mon – Fri</span>
             <span className="hours-time">9:00 AM – 7:00 PM</span>
@@ -328,7 +391,7 @@ export default function Home() {
             <span className="hours-time">10:00 AM – 4:00 PM</span>
           </div>
         </div>
-        <div className="booking-form reveal reveal-d1">
+        <div className="booking-form">
           <h3>Reserve Your Seat</h3>
           <div className="form-row">
             <div className="form-group">
@@ -428,6 +491,9 @@ export default function Home() {
               </li>
               <li>
                 <a href="#team">Our Barbers</a>
+              </li>
+              <li>
+                <a href="#gallery">Gallery</a>
               </li>
               <li>
                 <a href="#booking">Book Now</a>
